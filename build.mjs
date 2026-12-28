@@ -30,9 +30,9 @@ for (const [i, lang] of locales.entries()) {
     about: l('关于我','About Me'),
     news: l('动态','News'),
     research: l('研究工作','Research'),
+    internships: l('实习经历','Internships'),
     projects: l('开源项目','Projects'),
-    education: l('教育经历','Education'),
-    internships: l('实习经历','Internships')
+    education: l('教育经历','Education')
   }
   const heading = (id, emoji, name=sections[id]) => `<h2 id="${id}-title"><span aria-hidden="true">${emoji}</span>${name}</h2>`
   const cvLabel = l('中文简历（PDF）','Curriculum vitae (PDF)')
@@ -89,7 +89,7 @@ for (const [i, lang] of locales.entries()) {
     <div class="contacts">
       <a href="mailto:${p.email}" title="${emailLabel}" aria-label="${emailLabel}">${icon('email')}<span class="print-only">${p.email}</span></a>
       <a href="${github}" title="GitHub" aria-label="GitHub">${icon('github')}<span class="print-only">${github}</span></a>
-      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf?v=5" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
+      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf?v=6" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
     </div>
   </aside>
   <main>
@@ -137,6 +137,16 @@ for (const [i, lang] of locales.entries()) {
       </article>`
       }).join('\n      ')}
     </section>
+    <section id="internships" aria-labelledby="internships-title">
+      ${heading('internships','💼')}
+      ${internships.map(row=>`<article class="timeline-row internship-row">
+        <span class="period">${t(row.dates)}</span>
+        <div>
+          <h3><strong>${t(row.role)}</strong>${l('，',', ')}<a href="${t(row.url)}">${t(row.company)}</a>${t(row.location) ? l('，',', ') + t(row.location) : ''}</h3>
+          <p>${t(row.text)}</p>
+        </div>
+      </article>`).join('\n      ')}
+    </section>
     <section id="projects" aria-labelledby="projects-title">
       ${heading('projects','💻',l('开源项目','Open Source Projects'))}
       ${projects.map(item=>{
@@ -165,16 +175,6 @@ for (const [i, lang] of locales.entries()) {
           <p>${l('人工智能学院',t(p.school))}</p>
         </div>
       </div>`).join('\n      ')}
-    </section>
-    <section id="internships" aria-labelledby="internships-title">
-      ${heading('internships','💼')}
-      ${internships.map(row=>`<article class="timeline-row internship-row">
-        <span class="period">${t(row.dates)}</span>
-        <div>
-          <h3><strong>${t(row.role)}</strong>${l('，',', ')}<a href="${t(row.url)}">${t(row.company)}</a>${t(row.location) ? l('，',', ') + t(row.location) : ''}</h3>
-          <p>${t(row.text)}</p>
-        </div>
-      </article>`).join('\n      ')}
     </section>
   </main>
 </div>
