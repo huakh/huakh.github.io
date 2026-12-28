@@ -65,3 +65,33 @@ for (const event of ['scroll','resize','hashchange','pageshow']) {
   window.addEventListener(event, syncNavigation, {passive: true})
 }
 syncNavigation()
+
+// Real links keep the diagrams accessible offline and without JavaScript.
+const viewer = document.querySelector('.viewer')
+if (viewer?.showModal) {
+  const caption = viewer.querySelector('p')
+  const area = viewer.querySelector('.figure-scroll')
+  const zoom = viewer.querySelector('.zoom')
+  const image = new Image()
+  image.alt = ''
+  function setZoom(actualSize) {
+    area.classList.toggle('actual-size', actualSize)
+    zoom.setAttribute('aria-pressed', String(actualSize))
+    area.scrollTo(0, 0)
+  }
+  zoom.addEventListener('click', () => setZoom(!area.classList.contains('actual-size')))
+  for (const link of document.querySelectorAll('.figure')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      image.src = link.href
+      caption.textContent = link.querySelector('img').alt
+      area.append(image)
+      viewer.showModal()
+      setZoom(false)
+    })
+  }
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close()
+  })
+}

@@ -29,8 +29,8 @@ for (const [i, lang] of locales.entries()) {
   const sections = {
     about: l('关于我','About Me'),
     news: l('动态','News'),
-    projects: l('开源项目','Projects'),
     research: l('研究工作','Research'),
+    projects: l('开源项目','Projects'),
     education: l('教育经历','Education')
   }
   const heading = (id, emoji, name=sections[id]) => `<h2 id="${id}-title"><span aria-hidden="true">${emoji}</span>${name}</h2>`
@@ -58,9 +58,9 @@ for (const [i, lang] of locales.entries()) {
   <meta property="og:image" content="${urls[1]}${p.portrait}">
   <link rel="icon" href="${base}assets/mark.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem('kh-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="${base}assets/site.css?v=2">
-  <link rel="stylesheet" href="${base}assets/print.css?v=2" media="print">
-  <script src="${base}assets/site.js?v=2" defer></script>
+  <link rel="stylesheet" href="${base}assets/site.css?v=3">
+  <link rel="stylesheet" href="${base}assets/print.css?v=3" media="print">
+  <script src="${base}assets/site.js?v=3" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#about">${l('跳到正文','Skip to content')}</a>
@@ -78,7 +78,7 @@ for (const [i, lang] of locales.entries()) {
 </header>
 <div class="shell layout">
   <aside class="profile" aria-label="${l('个人资料','Profile')}">
-    <img class="portrait" src="${base}${p.portrait}" width="170" height="170" alt="${t(p.name)}">
+    <div class="portrait"><img src="${base}${p.portrait}" width="1080" height="1440" alt="${t(p.name)}"></div>
     <div class="identity">
       <h1>${t(p.name)} <span lang="${locales[1-i]}">(${p.name[1-i]})</span></h1>
       <div class="role">${t(p.role)}</div>
@@ -88,7 +88,7 @@ for (const [i, lang] of locales.entries()) {
     <div class="contacts">
       <a href="mailto:${p.email}" title="${emailLabel}" aria-label="${emailLabel}">${icon('email')}<span class="print-only">${p.email}</span></a>
       <a href="${github}" title="GitHub" aria-label="GitHub">${icon('github')}<span class="print-only">${github}</span></a>
-      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
+      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf?v=3" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
     </div>
   </aside>
   <main>
@@ -103,11 +103,44 @@ for (const [i, lang] of locales.entries()) {
         ${news.map(([date,emoji,item])=>`<li><time datetime="${date}">${date.replace('-','.')}</time><span><span aria-hidden="true">${emoji}</span> ${t(item)}</span></li>`).join('\n        ')}
       </ul>
     </section>
+    <section id="research" aria-labelledby="research-title">
+      ${heading('research','📝')}
+      ${papers.map(paper=>{
+        const title = escapeText(paper.title)
+        const label = paper.venue ? t(paper.venue) : l('研究稿件','Manuscript')
+        const corresponding = l('通讯作者','Corresponding author')
+        const figures = paper.figures.map(([file,alt,width,height])=>{
+          const src = `${base}assets/${file}`
+          return `<a class="figure" href="${src}" aria-label="${l('放大查看','Enlarge figure')} · ${t(alt)}" target="_blank" rel="noopener">
+            <img class="preview" src="${src}" width="${width}" height="${height}" alt="${t(alt)}">
+          </a>`
+        }).join('\n          ')
+        const links = paper.links?.map(([symbol,label,url])=>
+          `<a href="${url}">${icon(symbol)}${t(label)}</a>`).join('\n            ')
+        const authorMark = paper.corresponding ? `<sup title="${corresponding}" aria-label="${corresponding}">†</sup>` : ''
+        const details = [
+          paper.authors && `<p class="authors" lang="en">${paper.authors}${authorMark}</p>`,
+          paper.role && `<p class="paper-role"><strong>${t(paper.role)}</strong></p>`,
+          links && `<div class="resources">${links}</div>`,
+          `<p class="description"><strong>${l('简介','TL;DR')}</strong> ${t(paper.text)}</p>`
+        ].filter(Boolean).join('\n          ')
+        return `<article class="entry paper" id="${paper.id}" aria-labelledby="${paper.id}-title">
+        <div class="figures">
+          ${figures}
+        </div>
+        <div class="paper-body">
+          <span class="category">${label}</span>
+          <h3 lang="en" id="${paper.id}-title">${title}</h3>
+          ${details}
+        </div>
+      </article>`
+      }).join('\n      ')}
+    </section>
     <section id="projects" aria-labelledby="projects-title">
       ${heading('projects','💻',l('开源项目','Open Source Projects'))}
       ${projects.map(item=>{
         const url = `${github}/${item.repo}`
-        return `<article class="project">
+        return `<article class="entry project">
         <img class="preview" src="${base}assets/${item.image}" alt="" width="180" height="110">
         <div class="project-body">
           <span class="category">${t(item.category)}</span>
@@ -122,12 +155,6 @@ for (const [i, lang] of locales.entries()) {
       </article>`
       }).join('\n      ')}
     </section>
-    <section id="research" aria-labelledby="research-title">
-      ${heading('research','📝')}
-      <ul class="papers" lang="en">
-        ${papers.map(title=>`<li>${escapeText(title)}</li>`).join('\n        ')}
-      </ul>
-    </section>
     <section id="education" aria-labelledby="education-title">
       ${heading('education','📖')}
       ${education.map(row=>`<div class="education-row">
@@ -140,6 +167,14 @@ for (const [i, lang] of locales.entries()) {
     </section>
   </main>
 </div>
+<dialog class="viewer" aria-labelledby="figure-caption">
+  <div class="figure-scroll" tabindex="0"></div>
+  <form method="dialog">
+    <p id="figure-caption"></p>
+    <button class="zoom" type="button" aria-label="${l('原始尺寸','Actual size')}" aria-pressed="false">100%</button>
+    <button class="close" aria-label="${l('关闭大图','Close figure')}" autofocus>×</button>
+  </form>
+</dialog>
 <footer><a href="#top">© ${today.getFullYear()} ${t(p.name)}</a> · ${l('最近更新于','Last updated in')} ${updated}</footer>
 </body>
 </html>

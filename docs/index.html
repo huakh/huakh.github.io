@@ -14,12 +14,12 @@
   <meta property="og:url" content="https://huakh.github.io/">
   <meta property="og:title" content="Kanghui Hua · Jilin University">
   <meta property="og:description" content="Kanghui Hua is a master’s student at Jilin University working on autonomous driving, 3D scene reconstruction and closed-loop simulation.">
-  <meta property="og:image" content="https://huakh.github.io/assets/kanghui-hua.jpg">
+  <meta property="og:image" content="https://huakh.github.io/assets/new.jpg">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem('kh-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="assets/site.css?v=2">
-  <link rel="stylesheet" href="assets/print.css?v=2" media="print">
-  <script src="assets/site.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/print.css?v=3" media="print">
+  <script src="assets/site.js?v=3" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
@@ -29,8 +29,8 @@
       <a href="#top">Homepage</a>
       <a href="#about">About Me</a>
       <a href="#news">News</a>
-      <a href="#projects">Projects</a>
       <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
       <a href="#education">Education</a>
     </nav>
     <div class="controls">
@@ -41,7 +41,7 @@
 </header>
 <div class="shell layout">
   <aside class="profile" aria-label="Profile">
-    <img class="portrait" src="assets/kanghui-hua.jpg" width="170" height="170" alt="Kanghui Hua">
+    <div class="portrait"><img src="assets/new.jpg" width="1080" height="1440" alt="Kanghui Hua"></div>
     <div class="identity">
       <h1>Kanghui Hua <span lang="zh-CN">(滑康辉)</span></h1>
       <div class="role">Master’s Student</div>
@@ -51,7 +51,7 @@
     <div class="contacts">
       <a href="mailto:huakh25@163.com" title="Email" aria-label="Email"><svg class="icon email" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.3" y="4" width="21.4" height="16" rx="3" fill="currentColor" stroke="none"/><path d="m2 6.5 8.5 6.2a2.6 2.6 0 0 0 3 0L22 6.5" stroke="var(--button-bg)" stroke-width="1.6"/></svg><span class="print-only">huakh25@163.com</span></a>
       <a href="https://github.com/huakh" title="GitHub" aria-label="GitHub"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .85C5.75.85.7 5.9.7 12.15c0 4.98 3.23 9.21 7.72 10.69.57.11.77-.25.77-.54v-2.13c-3.14.68-3.8-1.33-3.8-1.33-.51-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.73 1.16 1.73 1.16 1.02 1.73 2.66 1.23 3.31.94.1-.73.39-1.23.72-1.52-2.51-.29-5.15-1.26-5.15-5.59 0-1.23.44-2.24 1.16-3.03-.11-.29-.5-1.44.11-2.99 0 0 .95-.31 3.11 1.16A10.6 10.6 0 0 1 12 6.24c.96 0 1.92.13 2.82.38 2.15-1.47 3.1-1.16 3.1-1.16.62 1.55.23 2.7.12 2.99.72.79 1.16 1.8 1.16 3.03 0 4.34-2.65 5.3-5.17 5.58.41.35.77 1.04.77 2.09v3.15c0 .3.21.66.78.54a11.3 11.3 0 0 0 7.72-10.69C23.3 5.9 18.25.85 12 .85Z"/></svg><span class="print-only">https://github.com/huakh</span></a>
-      <a class="cv" href="assets/cv-en.pdf" title="Curriculum vitae (PDF)" aria-label="Curriculum vitae (PDF)" target="_blank" rel="noopener">CV</a>
+      <a class="cv" href="assets/cv-en.pdf?v=3" title="Curriculum vitae (PDF)" aria-label="Curriculum vitae (PDF)" target="_blank" rel="noopener">CV</a>
     </div>
   </aside>
   <main>
@@ -63,14 +63,73 @@
     <section id="news" aria-labelledby="news-title">
       <h2 id="news-title"><span aria-hidden="true">🔥</span>News</h2>
       <ul class="news-list">
-        <li><time datetime="2026-09">2026.09</time><span><span aria-hidden="true">🚀</span> I released <a href="https://github.com/huakh/paper-radar">Paper Radar</a>, a daily paper digest with Chinese summaries.</span></li>
-        <li><time datetime="2026-08">2026.08</time><span><span aria-hidden="true">🔍</span> <a href="https://github.com/huakh/research-frontier-discovery">Research Frontier Discovery</a> is now available as a Codex skill.</span></li>
+        <li><time datetime="2026-11">2026.11</time><span><span aria-hidden="true">🎉</span> Our paper <a href="#vilar">ViLAR</a> was accepted to the <strong>AAAI 2027</strong> main track!</span></li>
         <li><time datetime="2025-09">2025.09</time><span><span aria-hidden="true">🎓</span> I started my master’s studies at Jilin University.</span></li>
       </ul>
     </section>
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title"><span aria-hidden="true">📝</span>Research</h2>
+      <article class="entry paper" id="vilar" aria-labelledby="vilar-title">
+        <div class="figures">
+          <a class="figure" href="assets/vilar.webp" aria-label="Enlarge figure · How ViLAR selects accident windows for post-training" target="_blank" rel="noopener">
+            <img class="preview" src="assets/vilar.webp" width="1480" height="556" alt="How ViLAR selects accident windows for post-training">
+          </a>
+          <a class="figure" href="assets/vilar-window.webp" aria-label="Enlarge figure · Different teacher policies replaying the same accident window" target="_blank" rel="noopener">
+            <img class="preview" src="assets/vilar-window.webp" width="1480" height="518" alt="Different teacher policies replaying the same accident window">
+          </a>
+        </div>
+        <div class="paper-body">
+          <span class="category">AAAI 2027</span>
+          <h3 lang="en" id="vilar-title">ViLAR: Counterfactualizing Closed-Loop Driving Accidents with Heterogeneous Teachers</h3>
+          <p class="authors" lang="en"><strong>KangHui Hua</strong>, Jiawei Liu, Xinyu Xia, Xun Gong<sup title="Corresponding author" aria-label="Corresponding author">†</sup></p>
+          <p class="paper-role"><strong>First Author, AAAI 2027</strong></p>
+          <div class="resources"><a href="https://github.com/huakh/ViLAR"><svg class="icon globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.1" ry="9.4"/><path d="M2.6 12h18.8"/></svg>Project</a>
+            <a href="https://github.com/huakh/ViLAR/blob/main/supplementary.pdf"><svg class="icon file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6M8 12h8m-8 4h6"/></svg>Supplement</a></div>
+          <p class="description"><strong>TL;DR</strong> ViLAR compares how different teacher policies respond in the moments before a crash to identify which driving sequences are most useful for post-training.</p>
+        </div>
+      </article>
+      <article class="entry paper" id="grade" aria-labelledby="grade-title">
+        <div class="figures">
+          <a class="figure" href="assets/grade.webp" aria-label="Enlarge figure · GRADE varies when a car merges while preserving the requested lane change" target="_blank" rel="noopener">
+            <img class="preview" src="assets/grade.webp" width="1256" height="1200" alt="GRADE varies when a car merges while preserving the requested lane change">
+          </a>
+        </div>
+        <div class="paper-body">
+          <span class="category">Manuscript</span>
+          <h3 lang="en" id="grade-title">GRADE: Constrained Refinement of Language-Grounded Driving Tests with Multimodal Feedback</h3>
+          <p class="paper-role"><strong>First Author</strong></p>
+          <p class="description"><strong>TL;DR</strong> GRADE turns a driving instruction into a simulation, then adjusts details such as merge timing to expose a policy’s weaknesses while preserving the requested maneuver.</p>
+        </div>
+      </article>
+      <article class="entry paper" id="fullsplat" aria-labelledby="fullsplat-title">
+        <div class="figures">
+          <a class="figure" href="assets/fullsplat.webp" aria-label="Enlarge figure · FullSplat completes surfaces revealed by moving or removing vehicles" target="_blank" rel="noopener">
+            <img class="preview" src="assets/fullsplat.webp" width="1480" height="684" alt="FullSplat completes surfaces revealed by moving or removing vehicles">
+          </a>
+        </div>
+        <div class="paper-body">
+          <span class="category">Manuscript</span>
+          <h3 lang="en" id="fullsplat-title">Beyond Observed Rays: Query-Guided Completion of Layered Gaussian Driving Worlds</h3>
+          <p class="paper-role"><strong>First Author</strong></p>
+          <p class="description"><strong>TL;DR</strong> FullSplat predicts what a new viewpoint or a vehicle edit will reveal and fills in hidden vehicle surfaces and backgrounds in the 3D scene.</p>
+        </div>
+      </article>
+      <article class="entry paper" id="flowrepairgs" aria-labelledby="flowrepairgs-title">
+        <div class="figures">
+          <a class="figure" href="assets/flowrepairgs.webp" aria-label="Enlarge figure · CoMend repairs defects in a reconstructed street, building and traffic light" target="_blank" rel="noopener">
+            <img class="preview" src="assets/flowrepairgs.webp" width="1480" height="711" alt="CoMend repairs defects in a reconstructed street, building and traffic light">
+          </a>
+        </div>
+        <div class="paper-body">
+          <span class="category">Manuscript</span>
+          <h3 lang="en" id="flowrepairgs-title">FlowRepairGS: Explicit-Implicit Flow Guidance for Gaussian Splatting Scene Reconstruction</h3>
+          <p class="description"><strong>TL;DR</strong> CoMend combines spatial relations in traffic with feedback from vision and driving models to correct geometry and fill gaps in 3D Gaussian scenes.</p>
+        </div>
+      </article>
+    </section>
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title"><span aria-hidden="true">💻</span>Open Source Projects</h2>
-      <article class="project">
+      <article class="entry project">
         <img class="preview" src="assets/paper-radar.svg" alt="" width="180" height="110">
         <div class="project-body">
           <span class="category">Python Tool</span>
@@ -84,7 +143,7 @@
           <p class="description">Searches arXiv and OpenAlex, removes duplicates, and ranks papers by topic. The WeChat digest includes Chinese summaries, figures, and links to the original papers.</p>
         </div>
       </article>
-      <article class="project">
+      <article class="entry project">
         <img class="preview" src="assets/frontier.svg" alt="" width="180" height="110">
         <div class="project-body">
           <span class="category">Codex Skill</span>
@@ -98,14 +157,6 @@
           <p class="description">Compares an idea with prior work, identifies what remains unresolved, and suggests experiments to test the hypothesis. Also available as a standalone prompt.</p>
         </div>
       </article>
-    </section>
-    <section id="research" aria-labelledby="research-title">
-      <h2 id="research-title"><span aria-hidden="true">📝</span>Research</h2>
-      <ul class="papers" lang="en">
-        <li>Beyond Observed Rays: Query-Guided Completion of Layered Gaussian Driving Worlds</li>
-        <li>Controllable Generation of Challenging Driving Scenes with Closed-Loop Refinement</li>
-        <li>ViLAR: Counterfactualizing Closed-Loop Driving Accidents with Heterogeneous Teachers</li>
-      </ul>
     </section>
     <section id="education" aria-labelledby="education-title">
       <h2 id="education-title"><span aria-hidden="true">📖</span>Education</h2>
@@ -126,6 +177,14 @@
     </section>
   </main>
 </div>
+<dialog class="viewer" aria-labelledby="figure-caption">
+  <div class="figure-scroll" tabindex="0"></div>
+  <form method="dialog">
+    <p id="figure-caption"></p>
+    <button class="zoom" type="button" aria-label="Actual size" aria-pressed="false">100%</button>
+    <button class="close" aria-label="Close figure" autofocus>×</button>
+  </form>
+</dialog>
 <footer><a href="#top">© 2026 Kanghui Hua</a> · Last updated in December 2026</footer>
 </body>
 </html>

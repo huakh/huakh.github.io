@@ -14,7 +14,7 @@
 | --- | --- |
 | `profile` | 姓名、邮箱、照片路径、简介、个人账号和学校链接 |
 | `news` | 按年月倒序排列的动态，每条包含年月、表情符号和中英文内容 |
-| `papers` | 每行一条英文原题。主页与两份 PDF 都只显示题名 |
+| `papers` | 英文原题、论文配图、中英文简介，以及已确认的作者、会议信息和公开链接 |
 | `projects` | 公开仓库、项目介绍、配图文件和仓库内的文档链接 |
 | `education` | 学历和起止时间 |
 | `docs/assets/site.css` | 页面颜色、字体和响应式布局 |
@@ -41,7 +41,7 @@ npm install --no-save --package-lock=false playwright-core
 node export-cv.cjs
 ```
 
-也可在浏览器中分别打开两种语言的页面，选择打印，纸张选 A4，关闭页眉页脚，保存为 `docs/assets/cv-zh.pdf` 和 `docs/assets/cv-en.pdf`。导出后核对页数、题名、联系方式及链接。简历来自网页的打印样式，省去动态和装饰图，研究部分只列题名。
+也可在浏览器中分别打开两种语言的页面，选择打印，纸张选 A4，关闭页眉页脚，保存为 `docs/assets/cv-zh.pdf` 和 `docs/assets/cv-en.pdf`。导出后核对页数、题名、联系方式及链接。简历省去动态、配图和论文简介，保留研究题名及已确认的作者贡献。
 
 ## 更新线上主页
 
@@ -61,4 +61,5 @@ git push origin main
 ## 资料核对
 
 - 项目介绍依据 [Paper Radar](https://github.com/huakh/paper-radar) 和 [Research Frontier Discovery](https://github.com/huakh/research-frontier-discovery) 的公开说明。
-- 研究部分仅展示三项工作的原题。网页与 PDF 不列作者名单、投稿去向、评审进度、论文摘要、实验数据或论文链接。
+- [课题组动态](https://sites.google.com/view/xungong-jlu-ai/home)列出了 ViLAR 的正式题名和录用时间。[ViLAR 项目页](https://github.com/huakh/ViLAR)提供公开补充材料。
+- 研究条目的 `id` 用于页面内跳转，如 `#vilar`。每张图在 `figures` 中依次填写文件名、双语说明、宽度和高度，图片放在 `docs/assets/`。仅在有正式信息时填写 `venue`、`authors`、`role` 和 `links`。

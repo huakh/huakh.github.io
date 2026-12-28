@@ -9,7 +9,7 @@ export const profile = {
   location: ['中国，长春', 'Changchun, China'],
   email: 'huakh25@163.com',
   github: 'huakh',
-  portrait: 'assets/kanghui-hua.jpg',
+  portrait: 'assets/new.jpg',
   description: [
     '滑康辉，吉林大学人工智能学院硕士研究生，研究自动驾驶、三维场景重建与闭环仿真。',
     'Kanghui Hua is a master’s student at Jilin University working on autonomous driving, 3D scene reconstruction and closed-loop simulation.'
@@ -28,13 +28,9 @@ export const profile = {
 
 // 日期用 YYYY-MM。按月份倒序排列。
 export const news = [
-  ['2026-09', '🚀', [
-    '开源了 <a href="https://github.com/huakh/paper-radar">Paper Radar</a>，每天按研究兴趣筛选论文并推送中文摘要。',
-    'I released <a href="https://github.com/huakh/paper-radar">Paper Radar</a>, a daily paper digest with Chinese summaries.'
-  ]],
-  ['2026-08', '🔍', [
-    '发布 <a href="https://github.com/huakh/research-frontier-discovery">Research Frontier Discovery</a> 的 Codex 技能版本。',
-    '<a href="https://github.com/huakh/research-frontier-discovery">Research Frontier Discovery</a> is now available as a Codex skill.'
+  ['2026-11', '🎉', [
+    '我们的论文 <a href="#vilar">ViLAR</a> 被 <strong>AAAI 2027</strong> 主会接收！',
+    'Our paper <a href="#vilar">ViLAR</a> was accepted to the <strong>AAAI 2027</strong> main track!'
   ]],
   ['2025-09', '🎓', [
     '在吉林大学人工智能学院开始硕士阶段的学习。',
@@ -42,11 +38,57 @@ export const news = [
   ]]
 ]
 
-// 两种语言均使用相同的英文原题。研究列表只展示题名。
+// 两种语言均保留英文原题。只填写已确认的作者、会议信息和公开链接。
 export const papers = [
-  'Beyond Observed Rays: Query-Guided Completion of Layered Gaussian Driving Worlds',
-  'Controllable Generation of Challenging Driving Scenes with Closed-Loop Refinement',
-  'ViLAR: Counterfactualizing Closed-Loop Driving Accidents with Heterogeneous Teachers'
+  {
+    id: 'vilar',
+    title: 'ViLAR: Counterfactualizing Closed-Loop Driving Accidents with Heterogeneous Teachers',
+    venue: ['AAAI 2027', 'AAAI 2027'],
+    authors: '<strong>KangHui Hua</strong>, Jiawei Liu, Xinyu Xia, Xun Gong',
+    corresponding: true,
+    role: ['第一作者，AAAI 2027', 'First Author, AAAI 2027'],
+    figures: [
+      ['vilar.webp', ['ViLAR 从闭环事故中筛选后训练样本的流程', 'How ViLAR selects accident windows for post-training'], 1480, 556],
+      ['vilar-window.webp', ['多个教师模型在同一事故片段中的驾驶决策', 'Different teacher policies replaying the same accident window'], 1480, 518]
+    ],
+    links: [
+      ['globe', ['项目', 'Project'], 'https://github.com/huakh/ViLAR'],
+      ['file', ['补充材料', 'Supplement'], 'https://github.com/huakh/ViLAR/blob/main/supplementary.pdf']
+    ],
+    text: [
+      'ViLAR 让不同的教师模型重走事故前的关键路段，比较它们如何避险，并据此筛选适合自动驾驶模型后训练的片段。',
+      'ViLAR compares how different teacher policies respond in the moments before a crash to identify which driving sequences are most useful for post-training.'
+    ]
+  },
+  {
+    id: 'grade',
+    title: 'GRADE: Constrained Refinement of Language-Grounded Driving Tests with Multimodal Feedback',
+    role: ['第一作者', 'First Author'],
+    figures: [['grade.webp', ['GRADE 在保持相邻车道切入要求的同时调整切入时机', 'GRADE varies when a car merges while preserving the requested lane change'], 1256, 1200]],
+    text: [
+      'GRADE 把自然语言指令转成驾驶测试，再根据自车的反应调整切入时机等细节，找出既符合原指令、又能暴露模型弱点的场景。',
+      'GRADE turns a driving instruction into a simulation, then adjusts details such as merge timing to expose a policy’s weaknesses while preserving the requested maneuver.'
+    ]
+  },
+  {
+    id: 'fullsplat',
+    title: 'Beyond Observed Rays: Query-Guided Completion of Layered Gaussian Driving Worlds',
+    role: ['第一作者', 'First Author'],
+    figures: [['fullsplat.webp', ['FullSplat 补全移动车辆和移除车辆后露出的区域', 'FullSplat completes surfaces revealed by moving or removing vehicles'], 1480, 684]],
+    text: [
+      'FullSplat 预测视角变化或车辆编辑会露出哪些区域，提前补全被遮挡的车身和背景，供后续仿真反复使用。',
+      'FullSplat predicts what a new viewpoint or a vehicle edit will reveal and fills in hidden vehicle surfaces and backgrounds in the 3D scene.'
+    ]
+  },
+  {
+    id: 'flowrepairgs',
+    title: 'FlowRepairGS: Explicit-Implicit Flow Guidance for Gaussian Splatting Scene Reconstruction',
+    figures: [['flowrepairgs.webp', ['CoMend 修复道路、建筑和信号灯的重建缺陷', 'CoMend repairs defects in a reconstructed street, building and traffic light'], 1480, 711]],
+    text: [
+      'CoMend 结合交通参与者的空间关系与视觉、驾驶模型的反馈，逐步修复三维高斯场景中的几何错误和缺失细节。',
+      'CoMend combines spatial relations in traffic with feedback from vision and driving models to correct geometry and fill gaps in 3D Gaussian scenes.'
+    ]
+  }
 ]
 
 export const projects = [
