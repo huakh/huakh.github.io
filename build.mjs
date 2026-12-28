@@ -1,6 +1,6 @@
 // Generate two plain HTML documents so navigation and text work without JavaScript.
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { profile as p, papers, projects, news, education } from './content.mjs'
+import { profile as p, papers, projects, news, education, internships } from './content.mjs'
 
 const icons = {
   globe: '<circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.1" ry="9.4"/><path d="M2.6 12h18.8"/>',
@@ -31,7 +31,8 @@ for (const [i, lang] of locales.entries()) {
     news: l('动态','News'),
     research: l('研究工作','Research'),
     projects: l('开源项目','Projects'),
-    education: l('教育经历','Education')
+    education: l('教育经历','Education'),
+    internships: l('实习经历','Internships')
   }
   const heading = (id, emoji, name=sections[id]) => `<h2 id="${id}-title"><span aria-hidden="true">${emoji}</span>${name}</h2>`
   const cvLabel = l('中文简历（PDF）','Curriculum vitae (PDF)')
@@ -58,8 +59,8 @@ for (const [i, lang] of locales.entries()) {
   <meta property="og:image" content="${urls[1]}${p.portrait}">
   <link rel="icon" href="${base}assets/mark.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem('kh-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="${base}assets/site.css?v=3">
-  <link rel="stylesheet" href="${base}assets/print.css?v=3" media="print">
+  <link rel="stylesheet" href="${base}assets/site.css?v=5">
+  <link rel="stylesheet" href="${base}assets/print.css?v=5" media="print">
   <script src="${base}assets/site.js?v=3" defer></script>
 </head>
 <body id="top">
@@ -88,7 +89,7 @@ for (const [i, lang] of locales.entries()) {
     <div class="contacts">
       <a href="mailto:${p.email}" title="${emailLabel}" aria-label="${emailLabel}">${icon('email')}<span class="print-only">${p.email}</span></a>
       <a href="${github}" title="GitHub" aria-label="GitHub">${icon('github')}<span class="print-only">${github}</span></a>
-      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf?v=4" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
+      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf?v=5" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
     </div>
   </aside>
   <main>
@@ -157,13 +158,23 @@ for (const [i, lang] of locales.entries()) {
     </section>
     <section id="education" aria-labelledby="education-title">
       ${heading('education','📖')}
-      ${education.map(row=>`<div class="education-row">
+      ${education.map(row=>`<div class="timeline-row education-row">
         <span class="period">${t(row.dates)}</span>
         <div>
           <h3><img class="seal" src="${base}assets/jlu.gif" width="20" height="20" alt="">${t(row.degree)}${l('，',', ')}<a href="${t(p.universityUrl)}">${t(p.university)}</a></h3>
           <p>${l('人工智能学院',t(p.school))}</p>
         </div>
       </div>`).join('\n      ')}
+    </section>
+    <section id="internships" aria-labelledby="internships-title">
+      ${heading('internships','💼')}
+      ${internships.map(row=>`<article class="timeline-row internship-row">
+        <span class="period">${t(row.dates)}</span>
+        <div>
+          <h3><strong>${t(row.role)}</strong>${l('，',', ')}<a href="${t(row.url)}">${t(row.company)}</a>${t(row.location) ? l('，',', ') + t(row.location) : ''}</h3>
+          <p>${t(row.text)}</p>
+        </div>
+      </article>`).join('\n      ')}
     </section>
   </main>
 </div>

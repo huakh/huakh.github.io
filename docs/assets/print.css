@@ -1,4 +1,4 @@
-@page { size: A4; margin: 16mm 17mm; }
+@page { size: A4; margin: 14mm 15mm; }
 @media print {
   :root,:root[data-theme="dark"] {
     color-scheme: light;
@@ -10,7 +10,7 @@
     --muted: #485568;
     --rule: #cbd6e5;
     font-size: 11pt;
-    line-height: 1.5;
+    line-height: 1.4;
   }
   :root[lang="en"] { font-size: 10.7pt; }
   .skip,.masthead,footer,.portrait,.icon,.contacts .cv,.location,.role,#news,
@@ -19,7 +19,7 @@
   .layout { display: block; max-width: none; padding: 0; }
   .profile {
     position: static; display: flex; align-items: center; justify-content: space-between;
-    text-align: left; border-bottom: 2px solid var(--accent); padding-bottom: 1rem;
+    text-align: left; border-bottom: 2px solid var(--accent); padding-bottom: .7rem;
   }
   h1 { font-size: 2.1rem; line-height: 1.4; }
   h1 span { color: var(--muted); font-size: 1.3rem; font-weight: 500; }
@@ -27,21 +27,25 @@
   .print-only,.contacts,.contacts a { display: block !important; }
   .contacts a { height: auto; width: auto; text-align: right; color: var(--accent); background: transparent; }
   .contacts a.cv { display: none !important; }
-  section,section + section { margin: 1.35rem 0 0; }
-  h2 { font-size: 1.3rem; padding-bottom: .35rem; margin-bottom: .8rem; color: var(--accent); }
-  .bio,:root[lang="zh-CN"] .bio { font-size: 1rem; line-height: 1.58; }
+  section,section + section { margin: 1.05rem 0 0; }
+  h2 { font-size: 1.3rem; padding-bottom: .26rem; margin-bottom: .58rem; color: var(--accent); }
+  .bio,:root[lang="zh-CN"] .bio { font-size: 1rem; line-height: 1.46; }
   .bio p + p { margin-top: .4rem; }
-  .entry,.education-row { break-inside: avoid; padding: 0; }
+  .entry,.timeline-row { break-inside: avoid; padding: 0; }
   .entry { display: block; }
-  .project + .project,.education-row + .education-row { margin-top: 1rem; border: 0; }
-  .project h3,.education-row h3 { font-size: 1.07rem; }
+  .project + .project,.timeline-row + .timeline-row { margin-top: .65rem; border: 0; }
+  .project h3,.timeline-row h3 { font-size: 1.07rem; }
   .project h3 a { color: var(--accent); }
-  .description,:root[lang="en"] .description,.education-row p { font-size: 1rem; color: var(--text); padding: 0; margin-top: .22rem; font-style: normal; }
+  .description,:root[lang="en"] .description,.timeline-row p { font-size: 1rem; color: var(--text); padding: 0; margin-top: .22rem; font-style: normal; }
   .paper { display: list-item; margin-left: 1.25rem; }
   .paper h3 { display: inline; font-size: 1rem; font-weight: 500; }
   .paper-role { display: block; margin: .15rem 0 0; font-size: .9rem; color: var(--accent); }
   .paper::marker { color: var(--accent); }
-  .paper + .paper { border: 0; margin-top: .6rem; }
-  .education-row { display: flex; flex-direction: row-reverse; align-items: baseline; justify-content: space-between; }
+  .paper + .paper { border: 0; margin-top: .48rem; }
+  .timeline-row { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; }
+  .timeline-row > div { display: contents; }
+  .timeline-row h3 { grid-area: 1 / 1; }
+  .timeline-row .period { grid-area: 1 / 2; }
+  .timeline-row p { grid-column: 1 / -1; }
   .period { font-size: 1rem; font-weight: 400; }
 }

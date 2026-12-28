@@ -141,12 +141,14 @@ h2 span { font-size: 1.18rem; }
 .viewer .zoom[aria-pressed="true"] { color: var(--accent); background: var(--tint); }
 .viewer button:hover { color: var(--accent); }
 html:has(.viewer[open]) { overflow: hidden; }
-.education-row { display: grid; grid-template-columns: 146px auto; gap: 16px; padding: 8px 0; align-items: baseline; }
-.education-row + .education-row { margin-top: 12px; }
+.timeline-row { display: grid; grid-template-columns: 146px auto; gap: 16px; padding: 8px 0; align-items: baseline; }
+.timeline-row + .timeline-row { margin-top: 12px; }
 .period { font-size: .835rem; }
-.education-row h3 { font-weight: 500; font-size: .925rem; }
+.timeline-row h3 { font-weight: 500; font-size: .925rem; }
 .seal { margin-right: 7px; vertical-align: middle; border-radius: 50%; }
-.education-row p { font-size: .84rem; color: var(--subtle); padding-left: 27px; }
+.timeline-row p { font-size: .84rem; color: var(--subtle); }
+.education-row p { padding-left: 27px; }
+.internship-row p { margin-top: 4px; text-wrap: pretty; }
 footer { border-top: 1px solid var(--rule); padding: 16px 0; text-align: center; font-size: .82rem; color: var(--muted); }
 footer a { color: inherit; }
 @media (max-height: 480px) { .profile { position: static; } }
@@ -160,6 +162,9 @@ footer a { color: inherit; }
   .controls { margin-left: auto; }
   .entry { grid-template-columns: minmax(154px, 27%) minmax(0,1fr); }
 }
+@media (min-width: 711px) and (max-width: 760px) {
+  nav a { padding-inline: 6px; }
+}
 @media (max-width: 710px) {
   :root { --header: 85px; }
   .bar { display: block; position: relative; padding-block: 9px; }
@@ -167,7 +172,7 @@ footer a { color: inherit; }
   nav a,.controls > * { font-size: .85rem; padding: 5px 7px; }
   .controls { position: absolute; top: 8px; right: 12px; gap: 0; }
   .controls .globe { display: none; }
-  .education-row { display: block; }
+  .timeline-row { display: block; }
   .period { display: block; margin-bottom: 4px; }
   .entry { grid-template-columns: 1fr; gap: 12px; padding-block: 18px; }
   .project .preview,.figures { width: min(100%, 380px); margin-inline: auto; }
@@ -180,6 +185,10 @@ footer a { color: inherit; }
   .bio { font-size: .945rem; }
   .contacts a { width: 36px; height: 36px; }
   nav a { font-size:.82rem; }
+  /* Let the second row use the space below the language and theme controls. */
+  :root[lang="en"] nav { display: block; padding-right: 0; font-size: 0; }
+  :root[lang="en"] nav::before { content: ""; float: right; width: 82px; height: 31px; }
+  :root[lang="en"] nav a { display: inline-block; vertical-align: top; }
   .description { font-size: .88rem; }
 }
 @media (max-width: 365px) {

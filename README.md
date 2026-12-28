@@ -17,6 +17,7 @@
 | `papers` | 英文原题、论文配图、中英文简介，以及已确认的作者、会议信息和公开链接 |
 | `projects` | 公开仓库、项目介绍、配图文件和仓库内的文档链接 |
 | `education` | 学历和起止时间 |
+| `internships` | 实习时间、岗位、公司名称、官网链接与工作内容 |
 | `docs/assets/site.css` | 页面颜色、字体和响应式布局 |
 | `docs/assets/print.css` | 一页简历的打印样式 |
 

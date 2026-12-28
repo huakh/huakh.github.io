@@ -127,3 +127,17 @@ export const education = [
   { degree: ['硕士研究生', 'Master’s student'], dates: ['2025.09 至今', 'Sep 2025 – Present'] },
   { degree: ['工学学士', 'Bachelor of Engineering'], dates: ['2021.09 – 2025.06', 'Sep 2021 – Jun 2025'] }
 ]
+
+export const internships = [
+  {
+    dates: ['2026.07 – 2026.09', 'Jul 2026 – Sep 2026'],
+    role: ['逐场景优化实习生', 'Per-Scene Optimization Intern'],
+    company: ['苏州汤元科技', 'Yootta AI'],
+    location: ['', 'Suzhou'],
+    url: ['https://www.yootta.com/', 'https://www.yootta.com/index-en.html'],
+    text: [
+      '针对夜间、恶劣天气等重建难度较高的驾驶场景，设计统一的评测基准。制定资产插入与风格适配方案，使新增资产的视觉风格与原场景一致。',
+      'Designed a unified benchmark to evaluate driving scene reconstruction at night and in adverse weather. Devised a method for inserting assets into scenes and matching their visual style to the surroundings.'
+    ]
+  }
+]
