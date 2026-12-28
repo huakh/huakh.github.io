@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+*.docx
+*.doc
+*.log
+*.pdf
+!docs/assets/cv-zh.pdf
+!docs/assets/cv-en.pdf
