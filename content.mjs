@@ -20,8 +20,8 @@ export const profile = {
       'I am Kanghui Hua (滑康辉), a master’s student at the <a href="https://sai.jlu.edu.cn/en/">School of Artificial Intelligence</a>, <a href="https://global.jlu.edu.cn/">Jilin University</a>. I work on autonomous driving in <a href="https://sites.google.com/view/xungong-jlu-ai/home">Prof. Xun Gong’s group</a>. I received my B.Eng. from the same school in 2025.'
     ],
     [
-      '我的研究方向包括<strong>三维场景重建</strong>、<strong>闭环仿真</strong>和<strong>自动驾驶模型后训练</strong>。我也开发开源工具，帮助研究者跟踪新论文，从已有文献中找到值得进一步探索的问题。',
-      'My research focuses on <strong>3D scene reconstruction</strong>, <strong>closed-loop simulation</strong>, and <strong>post-training for autonomous driving</strong>. I also build open-source tools to help researchers keep up with new papers and identify open questions in the literature.'
+      '我研究自动驾驶中的三维场景重建、闭环仿真和模型后训练，也开发开源工具，帮助研究者跟踪新论文、发现研究问题。目前，我尤其关注如何用<strong>前馈式 3D 高斯泼溅（3DGS）</strong>重建驾驶场景，希望与对这一方向感兴趣的同行交流合作。',
+      'I study 3D scene reconstruction, closed-loop simulation, and model post-training for autonomous driving. I also build open-source tools to track new papers and identify open questions. I’m currently interested in using <strong>feed-forward 3D Gaussian Splatting (3DGS)</strong> to reconstruct driving scenes and would love to collaborate on this topic.'
     ]
   ]
 }
@@ -135,9 +135,15 @@ export const internships = [
     company: ['苏州汤元科技', 'Yootta AI'],
     location: ['', 'Suzhou'],
     url: ['https://www.yootta.com/', 'https://www.yootta.com/index-en.html'],
-    text: [
-      '针对夜间、恶劣天气等重建难度较高的驾驶场景，设计统一的评测基准。制定资产插入与风格适配方案，使新增资产的视觉风格与原场景一致。',
-      'Designed a unified benchmark to evaluate driving scene reconstruction at night and in adverse weather. Devised a method for inserting assets into scenes and matching their visual style to the surroundings.'
+    paragraphs: [
+      [
+        '针对夜间、恶劣天气等重建难度较高的驾驶场景，设计统一的评测基准。',
+        'Designed a unified benchmark to evaluate driving scene reconstruction at night and in adverse weather.'
+      ],
+      [
+        '制定资产插入与风格适配方案，使新增资产的视觉风格与原场景一致。',
+        'Devised a method for inserting assets into scenes and matching their visual style to the surroundings.'
+      ]
     ]
   }
 ]

@@ -59,7 +59,7 @@ for (const [i, lang] of locales.entries()) {
   <meta property="og:image" content="${urls[1]}${p.portrait}">
   <link rel="icon" href="${base}assets/mark.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem('kh-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="${base}assets/site.css?v=5">
+  <link rel="stylesheet" href="${base}assets/site.css?v=7">
   <link rel="stylesheet" href="${base}assets/print.css?v=5" media="print">
   <script src="${base}assets/site.js?v=3" defer></script>
 </head>
@@ -89,7 +89,7 @@ for (const [i, lang] of locales.entries()) {
     <div class="contacts">
       <a href="mailto:${p.email}" title="${emailLabel}" aria-label="${emailLabel}">${icon('email')}<span class="print-only">${p.email}</span></a>
       <a href="${github}" title="GitHub" aria-label="GitHub">${icon('github')}<span class="print-only">${github}</span></a>
-      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf?v=6" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
+      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf?v=7" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
     </div>
   </aside>
   <main>
@@ -143,7 +143,7 @@ for (const [i, lang] of locales.entries()) {
         <span class="period">${t(row.dates)}</span>
         <div>
           <h3><strong>${t(row.role)}</strong>${l('，',', ')}<a href="${t(row.url)}">${t(row.company)}</a>${t(row.location) ? l('，',', ') + t(row.location) : ''}</h3>
-          <p>${t(row.text)}</p>
+          ${row.paragraphs.map(paragraph=>`<p>${t(paragraph)}</p>`).join('\n          ')}
         </div>
       </article>`).join('\n      ')}
     </section>

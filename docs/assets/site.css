@@ -149,6 +149,9 @@ html:has(.viewer[open]) { overflow: hidden; }
 .timeline-row p { font-size: .84rem; color: var(--subtle); }
 .education-row p { padding-left: 27px; }
 .internship-row p { margin-top: 4px; text-wrap: pretty; }
+@media screen {
+  .internship-row p + p { margin-top: 9px; }
+}
 footer { border-top: 1px solid var(--rule); padding: 16px 0; text-align: center; font-size: .82rem; color: var(--muted); }
 footer a { color: inherit; }
 @media (max-height: 480px) { .profile { position: static; } }
