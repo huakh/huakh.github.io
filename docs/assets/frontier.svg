@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330">
+ <defs>
+  <g id="cluster" stroke="currentColor">
+   <path fill="none" opacity=".6" stroke-width="1.8" d="M-77 4-58-38-12-57 34-44 73-17 57 18 34 47-12 57-40 36-77 4-41-10-12-57 3-21 34-44 37-7 73-17 23 22 57 18 37-7 23 22 34 47-23 15-40 36-41-10-58-38 3-21-23 15-77 4M-12 57-23 15 23 22 3-21 37-7-41-10-23 15 34-44M3-21-41-10 23 22-12 57M-40 36 23 22"/>
+   <g fill="currentColor" stroke="#fff" stroke-width="2">
+    <circle cx="-77" cy="4" r="6"/><circle cx="-58" cy="-38" r="9"/>
+    <circle cx="-12" cy="-57" r="6"/><circle cx="34" cy="-44" r="7"/>
+    <circle cx="73" cy="-17" r="8"/><circle cx="57" cy="18" r="5"/>
+    <circle cx="34" cy="47" r="7"/><circle cx="-12" cy="57" r="6"/>
+    <circle cx="-40" cy="36" r="8"/><circle cx="-41" cy="-10" r="10"/>
+    <circle cx="3" cy="-21" r="11"/><circle cx="37" cy="-7" r="6"/>
+    <circle cx="23" cy="22" r="9"/><circle cx="-23" cy="15" r="7"/>
+   </g>
+  </g>
+ </defs>
+ <rect width="540" height="330" fill="#f8f8fa"/>
+ <g fill="none" stroke="#99a6b7" stroke-width="1.9">
+   <path d="M137 75 186 49 245 73 224 143 141 142M86 137 91 215 234 213 135 73M128 114 79 188M152 156 194 116M127 214 152 156 90 114M203 92 111 111M74 56 186 49"/>
+ </g>
+ <g fill-opacity=".12">
+  <ellipse cx="100" cy="82" rx="87" ry="65" fill="#5c91e9"/>
+  <ellipse cx="92" cy="211" rx="78" ry="68" fill="#009e89"/>
+  <ellipse cx="233" cy="138" rx="70" ry="95" fill="#9265b9"/>
+ </g>
+ <use href="#cluster" color="#5487d1" transform="translate(100 82) rotate(-12) scale(.95)"/>
+ <use href="#cluster" color="#249b93" transform="translate(92 211) rotate(21) scale(.92)"/>
+ <use href="#cluster" color="#8d6cb4" transform="translate(233 138) rotate(78) scale(.99)"/>
+ <path d="M164 130 396 44M170 176 408 237" stroke="#c09354" stroke-width="1.8" stroke-dasharray="7 6"/>
+ <g stroke="#de8f36" stroke-width="3" fill="#fff6dc">
+   <circle cx="152" cy="156" r="26" fill-opacity=".85"/>
+   <circle cx="419" cy="141" r="101"/>
+ </g>
+ <g fill="none" stroke-width="3">
+  <path d="M344 114 396 74 449 78 489 114 490 163 452 203 382 201 351 167Z" stroke="#cdc6b6"/>
+  <path d="M344 114 416 139 396 74M351 167 416 139 382 201M452 203 416 139 490 163M449 78 416 139 489 114" stroke="#c88634" stroke-dasharray="5 5"/>
+ </g>
+ <g fill="#5487d1"><circle cx="344" cy="114" r="11"/><circle cx="396" cy="74" r="14"/><circle cx="449" cy="78" r="7"/></g>
+ <g fill="#249b93"><circle cx="351" cy="167" r="10"/><circle cx="382" cy="201" r="13"/></g>
+ <g fill="#8d6cb4"><circle cx="452" cy="203" r="9"/><circle cx="490" cy="163" r="12"/><circle cx="489" cy="114" r="9"/></g>
+ <g fill="#e88429"><circle cx="152" cy="156" r="10"/><circle cx="416" cy="139" r="27"/></g>
+ <text x="416" y="154" font-size="41" font-weight="bold" text-anchor="middle" font-family="Arial" fill="#fff">?</text>
+ <g text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#38475b">
+   <text x="153" y="308">Prior work</text><text x="419" y="308">Open questions</text>
+ </g>
+</svg>

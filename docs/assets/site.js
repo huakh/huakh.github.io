@@ -12,7 +12,7 @@ theme.addEventListener('click', () => {
 const copy = document.querySelector('.copy-email')
 if (navigator.clipboard?.writeText) {
   const status = document.querySelector('.copy-status')
-  const address = document.querySelector('.address a span')
+  const address = document.querySelector('.email-address')
   let timer
   copy.hidden = false
   copy.addEventListener('click', async () => {
@@ -32,14 +32,14 @@ if (navigator.clipboard?.writeText) {
   })
 }
 
-const menu = [...document.querySelectorAll('nav a')]
+const menu = [...document.querySelectorAll('nav a:not([href="#top"])')]
 const sections = menu.map(link => document.querySelector(link.hash))
 const header = document.querySelector('.masthead')
 const language = document.querySelector('.language')
 if (location.protocol === 'file:') language.href += 'index.html'
 let last
 function syncNavigation() {
-  const offset = header.offsetHeight + 65
+  const offset = header.offsetHeight + 56
   const atEnd = innerHeight + scrollY >= root.scrollHeight - 2
   const target = document.getElementById(location.hash.slice(1))
   // When several short sections share the last screen, keep the clicked target active.
@@ -56,6 +56,11 @@ function syncNavigation() {
   menu[index].setAttribute('aria-current','location')
   last = index
 }
+function updateHeader() {
+  root.style.setProperty('--header', header.offsetHeight + 'px')
+  syncNavigation()
+}
+new ResizeObserver(updateHeader).observe(header)
 for (const event of ['scroll','resize','hashchange','pageshow']) {
   window.addEventListener(event, syncNavigation, {passive: true})
 }

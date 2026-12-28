@@ -4,7 +4,7 @@
 
 [英文主页](docs/index.html) 和 [中文主页](docs/zh/index.html) 是独立的静态页面。直接双击 `docs/index.html` 可以浏览。桌面端保留侧栏，手机端将资料放在正文之前。右上角可以切换语言和深色模式。
 
-布局参考 [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io)，页面、样式和脚本独立实现。页面不加载远程字体、统计脚本或引用计数服务。浏览器只在点击外部链接时访问相应网站。点云街景为原创示意图，不代表实验数据。Inter 字体按 [SIL OFL 1.1](docs/assets/inter-license.txt) 随站点分发。
+版式参考 [Likui Zhang 的学术主页](https://zhanglk9.github.io/) 和 [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io)。页面使用本地静态资源和系统字体。两幅项目图为流程示意图。教育经历中的[吉林大学校徽](https://www.jlu.edu.cn/info/1010/47825.m.htm)仅用来标识就读学校。
 
 ## 更新内容
 
@@ -13,9 +13,9 @@
 | 位置 | 更新内容 |
 | --- | --- |
 | `profile` | 姓名、邮箱、照片路径、简介、个人账号和学校链接 |
-| `news` | 按年月倒序排列的中英文动态 |
+| `news` | 按年月倒序排列的动态，每条包含年月、表情符号和中英文内容 |
 | `papers` | 每行一条英文原题。主页与两份 PDF 都只显示题名 |
-| `projects` | 公开仓库名称、项目名和简介 |
+| `projects` | 公开仓库、项目介绍、配图文件和仓库内的文档链接 |
 | `education` | 学历和起止时间 |
 | `docs/assets/site.css` | 页面颜色、字体和响应式布局 |
 | `docs/assets/print.css` | 一页简历的打印样式 |

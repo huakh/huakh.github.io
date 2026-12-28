@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330">
+ <defs>
+  <g id="paper">
+   <rect x="0" y="0" width="91" height="117" rx="5" fill="#fff" stroke="#adc2dc" stroke-width="2"/>
+   <path d="M10 14H78M10 22H52" stroke="#3b506b" stroke-width="4"/>
+   <path d="M10 32H80M10 38H80M10 44H67M10 89H80M10 95H80M10 101H80M10 107H46" stroke="#a9bbcc" stroke-width="2.2"/>
+   <rect x="10" y="51" width="71" height="31" rx="1" fill="#e5f1f9"/>
+   <path d="M15 76 27 63 38 71 51 58 62 65 76 54" stroke="#3982b9" stroke-width="3" fill="none"/>
+   <path d="M15 78 31 73 40 64 56 74 76 63" stroke="#f08b54" stroke-width="3" fill="none"/>
+  </g>
+  <linearGradient id="sweep" x1="0" y1="1" x2="1" y2="0">
+   <stop stop-color="#41c9bd" stop-opacity=".05"/><stop offset="1" stop-color="#20b098" stop-opacity=".8"/>
+  </linearGradient>
+  <g id="snippet">
+   <rect width="115" height="47" rx="5" fill="#fff" stroke="#e1e6ec"/>
+   <path d="M8 10H70M8 17H63" stroke="#35516e" stroke-width="4"/>
+   <path d="M8 26H62M8 32H68M8 38H48" stroke="#a5b7c4" stroke-width="2"/>
+   <rect x="77" y="8" width="30" height="31" rx="2" fill="currentColor" opacity=".17"/>
+   <path d="M82 33 89 20 96 29 102 15" fill="none" stroke="currentColor" stroke-width="3"/>
+  </g>
+ </defs>
+ <rect width="540" height="330" fill="#f2f6fb"/>
+ <g stroke="#85a0bf" fill="none" stroke-dasharray="6 6" stroke-width="2.6">
+   <path d="M98 66C164 66 137 148 212 148M98 240C164 240 137 148 212 148M120 148H407"/>
+ </g>
+ <use href="#paper" transform="translate(32 21) rotate(-9 45 55) scale(.81)"/>
+ <use href="#paper" transform="translate(32 181) rotate(7 45 55) scale(.8)"/>
+ <use href="#paper" x="52" y="92"/>
+ <g transform="translate(254 148)">
+   <circle r="83" fill="#e0f2f5"/>
+   <g stroke="#5ca3af" stroke-width="2" fill="none">
+    <circle r="82"/><circle r="61"/><circle r="40"/><circle r="19"/>
+    <path d="M-82 0H82M0 -82V82M-58-58 58 58M58-58-58 58" opacity=".52"/>
+   </g>
+   <path d="M0 0 0-81A81 81 0 0 1 79-18Z" fill="url(#sweep)"/>
+   <path d="M0 0 78-18" stroke="#087e82" stroke-width="4"/>
+   <g fill="#176ba6"><circle r="6"/><circle cx="32" cy="-39" r="7"/><circle cx="-14" cy="-59" r="5"/><circle cx="-42" cy="13" r="6"/><circle cx="9" cy="50" r="5"/></g>
+   <g fill="#ee6f37"><circle cx="49" cy="17" r="6"/><circle cx="-23" cy="-15" r="5"/><circle cx="-36" cy="47" r="5"/></g>
+ </g>
+ <rect x="375" y="24" width="142" height="247" rx="21" fill="#2f4259"/>
+ <rect x="381" y="30" width="130" height="235" rx="16" fill="#edf2f5"/>
+ <path d="M422 32h48" stroke="#2f4259" stroke-width="8" stroke-linecap="round"/>
+ <circle cx="402" cy="60" r="10" fill="#25b577"/>
+ <path d="M419 58h74m-74 7h45" stroke="#39536e" stroke-width="4"/>
+ <use href="#snippet" x="389" y="79" color="#477cde"/>
+ <use href="#snippet" x="389" y="135" color="#f8844b"/>
+ <use href="#snippet" x="389" y="191" color="#17a77e"/>
+ <path d="M427 255h38" stroke="#556375" stroke-width="4" stroke-linecap="round"/>
+ <g fill="#2d4055" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="bold">
+   <text x="83" y="308">Papers</text><text x="254" y="308">Ranking</text><text x="446" y="308">Daily digest</text>
+ </g>
+</svg>
