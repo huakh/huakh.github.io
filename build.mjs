@@ -88,7 +88,7 @@ for (const [i, lang] of locales.entries()) {
     <div class="contacts">
       <a href="mailto:${p.email}" title="${emailLabel}" aria-label="${emailLabel}">${icon('email')}<span class="print-only">${p.email}</span></a>
       <a href="${github}" title="GitHub" aria-label="GitHub">${icon('github')}<span class="print-only">${github}</span></a>
-      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf?v=3" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
+      <a class="cv" href="${base}assets/${l('cv-zh','cv-en')}.pdf?v=4" title="${cvLabel}" aria-label="${cvLabel}" target="_blank" rel="noopener">CV</a>
     </div>
   </aside>
   <main>
@@ -107,7 +107,7 @@ for (const [i, lang] of locales.entries()) {
       ${heading('research','📝')}
       ${papers.map(paper=>{
         const title = escapeText(paper.title)
-        const label = paper.venue ? t(paper.venue) : l('研究稿件','Manuscript')
+        const label = t(paper.status)
         const corresponding = l('通讯作者','Corresponding author')
         const figures = paper.figures.map(([file,alt,width,height])=>{
           const src = `${base}assets/${file}`
@@ -120,7 +120,7 @@ for (const [i, lang] of locales.entries()) {
         const authorMark = paper.corresponding ? `<sup title="${corresponding}" aria-label="${corresponding}">†</sup>` : ''
         const details = [
           paper.authors && `<p class="authors" lang="en">${paper.authors}${authorMark}</p>`,
-          paper.role && `<p class="paper-role"><strong>${t(paper.role)}</strong></p>`,
+          paper.role && `<p class="paper-role"><strong>${t(paper.role)}${l('，',', ')}${label}</strong></p>`,
           links && `<div class="resources">${links}</div>`,
           `<p class="description"><strong>${l('简介','TL;DR')}</strong> ${t(paper.text)}</p>`
         ].filter(Boolean).join('\n          ')

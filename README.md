@@ -62,4 +62,5 @@ git push origin main
 
 - 项目介绍依据 [Paper Radar](https://github.com/huakh/paper-radar) 和 [Research Frontier Discovery](https://github.com/huakh/research-frontier-discovery) 的公开说明。
 - [课题组动态](https://sites.google.com/view/xungong-jlu-ai/home)列出了 ViLAR 的正式题名和录用时间。[ViLAR 项目页](https://github.com/huakh/ViLAR)提供公开补充材料。
-- 研究条目的 `id` 用于页面内跳转，如 `#vilar`。每张图在 `figures` 中依次填写文件名、双语说明、宽度和高度，图片放在 `docs/assets/`。仅在有正式信息时填写 `venue`、`authors`、`role` 和 `links`。
+- 研究条目的 `id` 用于页面内跳转，如 `#vilar`。`status` 填写已确认的会议名称或审稿状态，`role` 只写作者贡献。网页与简历会自动组合两项。作者名单和公开链接分别放入 `authors` 和 `links`。
+- 每篇论文使用一张方法总览图。在 `figures` 中依次填写文件名、双语说明、宽度和高度，图片放在 `docs/assets/`。

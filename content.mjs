@@ -39,18 +39,17 @@ export const news = [
 ]
 
 // 两种语言均保留英文原题。只填写已确认的作者、会议信息和公开链接。
+const underReview = ['审稿中', 'Under Review']
+const firstAuthor = ['第一作者', 'First Author']
 export const papers = [
   {
     id: 'vilar',
     title: 'ViLAR: Counterfactualizing Closed-Loop Driving Accidents with Heterogeneous Teachers',
-    venue: ['AAAI 2027', 'AAAI 2027'],
+    status: ['AAAI 2027', 'AAAI 2027'],
     authors: '<strong>KangHui Hua</strong>, Jiawei Liu, Xinyu Xia, Xun Gong',
     corresponding: true,
-    role: ['第一作者，AAAI 2027', 'First Author, AAAI 2027'],
-    figures: [
-      ['vilar.webp', ['ViLAR 从闭环事故中筛选后训练样本的流程', 'How ViLAR selects accident windows for post-training'], 1480, 556],
-      ['vilar-window.webp', ['多个教师模型在同一事故片段中的驾驶决策', 'Different teacher policies replaying the same accident window'], 1480, 518]
-    ],
+    role: firstAuthor,
+    figures: [['vilar-overview.webp', ['ViLAR 方法总览，从闭环事故中提取关键片段、比较教师模型的修复结果并分配后训练预算', 'ViLAR overview showing accident windows, teacher policies and post-training budget allocation'], 2080, 781]],
     links: [
       ['globe', ['项目', 'Project'], 'https://github.com/huakh/ViLAR'],
       ['file', ['补充材料', 'Supplement'], 'https://github.com/huakh/ViLAR/blob/main/supplementary.pdf']
@@ -63,8 +62,9 @@ export const papers = [
   {
     id: 'grade',
     title: 'GRADE: Constrained Refinement of Language-Grounded Driving Tests with Multimodal Feedback',
-    role: ['第一作者', 'First Author'],
-    figures: [['grade.webp', ['GRADE 在保持相邻车道切入要求的同时调整切入时机', 'GRADE varies when a car merges while preserving the requested lane change'], 1256, 1200]],
+    status: underReview,
+    role: firstAuthor,
+    figures: [['grade-overview.webp', ['GRADE 方法总览，语言引导的场景生成、闭环仿真与反馈优化', 'GRADE overview showing language-guided scenario generation, closed-loop simulation and feedback'], 2080, 1187]],
     text: [
       'GRADE 把自然语言指令转成驾驶测试，再根据自车的反应调整切入时机等细节，找出既符合原指令、又能暴露模型弱点的场景。',
       'GRADE turns a driving instruction into a simulation, then adjusts details such as merge timing to expose a policy’s weaknesses while preserving the requested maneuver.'
@@ -73,8 +73,9 @@ export const papers = [
   {
     id: 'fullsplat',
     title: 'Beyond Observed Rays: Query-Guided Completion of Layered Gaussian Driving Worlds',
-    role: ['第一作者', 'First Author'],
-    figures: [['fullsplat.webp', ['FullSplat 补全移动车辆和移除车辆后露出的区域', 'FullSplat completes surfaces revealed by moving or removing vehicles'], 1480, 684]],
+    status: underReview,
+    role: firstAuthor,
+    figures: [['fullsplat-overview.webp', ['FullSplat 方法总览，查询引导的物体与背景补全及跨层场景融合', 'FullSplat overview showing query-guided object and background completion and cross-layer integration'], 2080, 824]],
     text: [
       'FullSplat 预测视角变化或车辆编辑会露出哪些区域，提前补全被遮挡的车身和背景，供后续仿真反复使用。',
       'FullSplat predicts what a new viewpoint or a vehicle edit will reveal and fills in hidden vehicle surfaces and backgrounds in the 3D scene.'
@@ -83,7 +84,9 @@ export const papers = [
   {
     id: 'flowrepairgs',
     title: 'FlowRepairGS: Explicit-Implicit Flow Guidance for Gaussian Splatting Scene Reconstruction',
-    figures: [['flowrepairgs.webp', ['CoMend 修复道路、建筑和信号灯的重建缺陷', 'CoMend repairs defects in a reconstructed street, building and traffic light'], 1480, 711]],
+    status: underReview,
+    role: firstAuthor,
+    figures: [['flowrepairgs-overview.webp', ['FlowRepairGS 论文中的 CoMend 方法总览，融合显式与隐式反馈以修复三维高斯场景', 'CoMend overview from FlowRepairGS showing how explicit and implicit feedback guide 3D Gaussian scene repair'], 2080, 723]],
     text: [
       'CoMend 结合交通参与者的空间关系与视觉、驾驶模型的反馈，逐步修复三维高斯场景中的几何错误和缺失细节。',
       'CoMend combines spatial relations in traffic with feedback from vision and driving models to correct geometry and fill gaps in 3D Gaussian scenes.'
